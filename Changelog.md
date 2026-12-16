@@ -31,6 +31,8 @@ OpenCore Changelog
 - Added the AETHER theme (GoldenGate icons) to the release zip, preferred by `PickerVariant` `Auto` when installed
 - Fixed a shift into the sign bit in OpenCanopy `PIXEL_TO_UINT32`
 - Added `Utilities/TestCanopy` to run OpenCanopy on the host with a fake screen and scripted keys
+- Added Apple's `HfsPlus.efi` from OcBinaryData (sha256 checked) to the release zip, with `OpenHfsPlus.efi` kept as the fallback
+- Moved the options editor key codes so `F12` (disc tray) and `F2` (options) both work in the builtin picker and OpenCanopy
 
 #### v1.0.8
 - Fixed macrecovery utility on Windows, thx @pzhlkj6612
