@@ -77,7 +77,7 @@ pictures.
 
 ## What's changed from OpenCore
 
-Every change is a commit on top of the official base (`git log ebea824..main`). By area:
+Every change is a commit on top of the official base (`git log 81e12068..main`). By area:
 
 **OpenCanopy (`Platform/OpenCanopy`)**
 - `Output/OutputStGop.c`: a zoomed output. The picker draws at scale 2 into a virtual screen 4/3 the size of
@@ -134,10 +134,13 @@ Every change is a commit on top of the official base (`git log ebea824..main`). 
 This is your boot loader. A bad one means a machine that doesn't start, so don't touch the EFI you boot
 from until the new one has started your Mac from a USB stick.
 
-It's built on OpenCore 1.0.8 plus the official commits after it, up to `ebea824`. The config format
-hasn't changed since 1.0.8. The zip and `ocvalidate` say 1.0.9 because official master already carries
-that number. If you're on 1.0.8, only the files below change. If you're older, update to 1.0.8 first the
-usual way.
+It's built on OpenCore 1.0.8 plus the official commits after it, up to `81e12068`. The zip and
+`ocvalidate` say 1.0.9 because official master already carries that number. Since 1.0.8 the config has
+two new keys: `PlatformInfo > Generic > DeviceColors` (data, can be empty) and
+`UEFI > AppleInput > SimpleTextInputEx` (string, `Disabled` by default). OpenCore starts without them and
+uses the defaults, but `ocvalidate` reports them as missing, so add them the way `Docs/Sample.plist` has
+them. If you're on 1.0.8, that and the files below are all that changes. If you're older, update to 1.0.8
+first the usual way.
 
 1. Get the zip from [Releases](https://github.com/DrogaBox/DrogaBoxBoot/releases), or [build it](#build).
 2. Copy your whole `EFI` folder to a FAT32 USB stick. Do the next steps on the stick, not on the disk.
@@ -191,8 +194,8 @@ OC_RESOURCES=/path/to/OcBinaryData/Resources DrogaBox/run-tests.sh
 
 ## Keeping up with OpenCore
 
-The OpenCore commit this is built on is in [`DrogaBox/BASE.md`](../DrogaBox/BASE.md) (`ebea824` right now,
-1.0.8 plus 21 official commits). `DrogaBox/update-base.sh` moves to the latest master, and
+The OpenCore commit this is built on is in [`DrogaBox/BASE.md`](../DrogaBox/BASE.md) (`81e12068` right now,
+1.0.8 plus 60 official commits). `DrogaBox/update-base.sh` moves to the latest master, and
 `DrogaBox/update-base.sh <tag>` moves to an official tag, such as 1.0.9 once it's out. It replays my commits in a separate worktree, runs the
 tests and builds. `main` only moves if all of that passes; on a conflict it stops and tells you the file.
 
