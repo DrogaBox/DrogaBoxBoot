@@ -6,15 +6,15 @@
 
 ```
 official_repo:   https://github.com/acidanthera/OpenCorePkg.git
-official_commit: ebea824880706ac9faa8ee45604245de62be658b
-official_date:   2026-11-02
-official_title:  OcConsoleLib: Downgrade Eg2Info revision in DirectGop
+official_commit: 81e12068234515f2baf2fb2bc338358dc2de1fcc
+official_date:   2026-12-15
+official_title:  Protocol: Add Apple progress bar protocol
 official_release_before: 1.0.8
 fork_repo:       https://github.com/OverlordDev/OpenCorePkg.git
 fork_tag:        v1.0.9-picker-editor.2
 fork_commits:    e103f25b (2026-10-24), d11999a3 (2026-10-26), author Illia Haidai
 fork_based_on:   78d5ff824992d5b227f842e34d8221eb8f31baf1 (2026-10-23)
-pinned_on:       2026-11-24
+pinned_on:       2026-12-16
 ```
 
 ## What is on top of the official commit
@@ -23,6 +23,10 @@ pinned_on:       2026-11-24
    `config*.plist` chooser, the kexts screen, and the host tests `Utilities/TestPickerEditor` and
    `Utilities/TestEditPlist`. They were cherry-picked, so their hashes differ from the fork's. The only
    conflict was `Changelog.md`, resolved by keeping both sides.
+   On the move to 1.0.8-60 (81e12068) the fork's commit had three more conflicts. The official picker
+   took key code -20 for F12 (disc tray), so the editor's own codes (`OC_INPUT_TYPING_HOME` to
+   `OC_INPUT_MINUS`) moved to -21 to -25; the new F12 branches in the builtin picker and in OpenCanopy
+   sit next to the F2 ones; `SLING_SHOT_BOOT_MODE` and `OcRequestPrivilege` both stay in the header.
 2. Our commits after that: this folder (`DrogaBox/`), `.github/README.md`, the 1.5x picker, the editor
    sheet and the help line in OpenCanopy, `Utilities/TestCanopy`, and whatever follows.
 
