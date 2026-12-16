@@ -503,6 +503,18 @@ EFI_GUID  gOcInterfaceProtocolGuid = {
   0x53027CDF, 0x3A89, 0x4255, { 0xAE, 0x29, 0xD6, 0x66, 0x6E, 0xFE, 0x99, 0xEF }
 };
 
+//
+// F12 asks the firmware to open or close the disc tray; the host has none, so nothing changes.
+//
+BOOLEAN
+OcToggleRemovableMediaDrive (
+  VOID
+  )
+{
+  printf ("disc tray toggle requested\n");
+  return FALSE;
+}
+
 EFI_CONSOLE_CONTROL_SCREEN_MODE
 OcConsoleControlSetMode (
   IN EFI_CONSOLE_CONTROL_SCREEN_MODE  Mode
@@ -594,7 +606,7 @@ Usage (
     "  -a A        PickerAttributes (17)\n"
     "  -replay F   draw the editor canvas log F (PICKER_TEST_CANVAS of TestPickerEditor) instead\n"
     "  -pick L     with -replay, save only the screens in the list L (0,3,7), default all\n"
-    "script items: wait:N  snap  right  left  enter  esc  f2  end   (default: wait:90 snap end)\n",
+    "script items: wait:N  snap  right  left  enter  esc  f2  f12  end   (default: wait:90 snap end)\n",
     (unsigned)ARRAY_SIZE (mSampleEntries)
     );
 }
@@ -785,6 +797,9 @@ ENTRY_POINT (
       Wait = 0;
     } else if (strcmp (argv[Arg], "f2") == 0) {
       AddStep (Wait, StepKey, OC_INPUT_FUNCTIONAL (2));
+      Wait = 0;
+    } else if (strcmp (argv[Arg], "f12") == 0) {
+      AddStep (Wait, StepKey, OC_INPUT_TOGGLE_REMOVABLE_MEDIA_DRIVE);
       Wait = 0;
     } else if ((strcmp (argv[Arg], "-replay") == 0) && (Arg + 1 < argc)) {
       ReplayLog = argv[++Arg];

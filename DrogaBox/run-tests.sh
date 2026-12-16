@@ -66,6 +66,8 @@ run_canopy() { # sanitize(0/1)
   canopy_check "4K at UIScale 2$tag" "scale 2, zoom 0" 'Auto' "$CANOPY_RES/shot" -n 6 -w 3840 -h 2160 -s 2 wait:90 snap end
   canopy_check "Enter starts the selected entry$tag" "chosen an entry" 'Auto' "$CANOPY_RES/shot" -n 6 -t 5 wait:60 right wait:30 enter
   canopy_check "F2 asks for the editor$tag" "editor shown" 'Auto' "$CANOPY_RES/shot" -n 6 wait:60 f2 wait:10
+  canopy_check "F12 asks for the disc tray$tag" "disc tray toggle requested" 'Auto' "$CANOPY_RES/shot" -n 6 wait:60 f12 wait:10 end
+  canopy_check "F2 still works after F12$tag" "editor shown" 'Auto' "$CANOPY_RES/shot" -n 6 wait:60 f12 wait:10 f2 wait:10
   #
   # The editor on the sheet: every screen of the sample session of the editor harness, drawn
   # with the canvas of OpenCanopy.
