@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../DrogaBox/header.png" width="100%" alt="DrogaBoxBoot: OpenCore boot manager, options on F2. Tosh, the DrogaBox capybara, picks between three boots with a mate in hand">
+  <img src="../DrogaBox/header.png" width="100%" alt="DrogaBoxBoot: OpenCore boot manager, options on F2. Tosh, the DrogaBox capybara, stands with his mate in front of a screen with the boot menu: three drives, the middle one picked">
 </p>
 
 My OpenCore fork. I wanted two things stock OpenCore doesn't do:
